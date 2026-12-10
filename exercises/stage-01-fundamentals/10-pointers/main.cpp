@@ -39,6 +39,17 @@ int main()
     int knight_health = 100;
     int mage_health = 60;
     int *target = nullptr;
+    int warrior_hp = 101;
+    int wizard_hp = 61;
+    const int* viewer = &warrior_hp;
+    int* const fixed_target = &warrior_hp;
+    const int& hp_view = warrior_hp;
+
+    *fixed_target = *fixed_target - 20;
+    std::cout << *viewer << '\n';
+    viewer = &wizard_hp;
+    std::cout << *viewer << '\n';
+    std::cout << hp_view << '\n';
 
     heal(knight_health, 15);
     apply_damage(&mage_health, 10);
